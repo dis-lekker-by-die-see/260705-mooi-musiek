@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mooi Musiek</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <!-- Setup screen: pick a library folder -->
+    <div class="container" id="screen-setup">
+      <h1>Mooi Musiek</h1>
+      <div class="setup-box">
+        <p>Choose a folder to use as your library.</p>
+        <button id="btn-choose-folder">Choose Folder</button>
+        <div id="setup-error" class="error hidden"></div>
+      </div>
+    </div>
+
+    <!-- Main app -->
+    <div class="container hidden" id="screen-app">
+      <!-- Player: shared across tabs, always visible -->
+      <div class="player-area">
+        <video id="local-player" controls></video>
+        <div class="player-controls">
+          <button class="ctrl-btn" id="btn-repeat" title="Repeat off">
+            &#128257;
+          </button>
+          <button class="ctrl-btn" id="btn-shuffle" title="Shuffle off">
+            &#128256;
+          </button>
+        </div>
+        <div id="now-playing" class="hidden">
+          <span id="now-playing-title"></span>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="download-tab">Download</button>
+        <button class="tab" data-tab="library-tab">Library</button>
+        <button class="tab" data-tab="playlists-tab">Playlists</button>
+      </div>
+
+      <!-- Download Tab -->
+      <div id="download-tab" class="tab-content active">
+        <div class="input-row">
+          <input type="text" id="url-input" placeholder="Paste a YouTube URL" />
+          <button id="fetch-btn">Fetch</button>
+        </div>
+
+        <div id="error-msg" class="error hidden"></div>
+
+        <div id="video-section" class="hidden">
+          <h2 id="video-title"></h2>
+        </div>
+
+        <div id="download-section" class="hidden">
+          <h3>Available Formats</h3>
+          <div id="formats-container"></div>
+          <button id="download-btn" disabled>Download</button>
+          <div id="download-status" class="hidden"></div>
+        </div>
+      </div>
+
+      <!-- Library Tab -->
+      <div id="library-tab" class="tab-content">
+        <div id="playlist">
+          <div class="library-header">
+            <div class="library-header-left">
+              <h3>Library</h3>
+              <span id="folder-path"></span>
+              <button id="btn-change-folder">Change Folder</button>
+            </div>
+            <select id="sort-select">
+              <option value="alpha">Name (A–Z)</option>
+              <option value="added">Date added (newest first)</option>
+            </select>
+          </div>
+          <div id="playlist-container"></div>
+        </div>
+      </div>
+
+      <!-- Playlists Tab -->
+      <div id="playlists-tab" class="tab-content">
+        <div class="playlists-header">
+          <h3>Playlists</h3>
+          <button id="btn-new-playlist">+ New Playlist</button>
+        </div>
+        <div id="playlist-tabs"></div>
+        <div id="playlist-tracks-container"></div>
+      </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
